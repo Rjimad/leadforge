@@ -3,19 +3,15 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
-from pydantic import BaseModel, Field
-from sqlalchemy import and_, desc
+from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_database, get_current_user, get_gemini_client
-from api.responses import SuccessResponse
 from api.schemas import OutreachRequest, OutreachResponse, OutreachUpdateRequest
 from api.versioning import VersionedAPIRoute
 from database.models.email import Email
-from database.models.lead import Lead
 
 router = APIRouter(prefix="/outreach", tags=["Outreach"], route_class=VersionedAPIRoute)
 

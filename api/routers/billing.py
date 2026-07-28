@@ -5,10 +5,9 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, Request
 
 from api.dependencies import get_current_user
-from api.responses import SuccessResponse
 from api.versioning import VersionedAPIRoute
 
 router = APIRouter(prefix="/billing", tags=["Billing"], route_class=VersionedAPIRoute)

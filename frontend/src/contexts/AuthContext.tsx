@@ -42,10 +42,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (data: LoginRequest): Promise<LoginResponse> => {
     const response = await api.post('/auth/login', data)
-    const { access_token, refresh_token, user } = response.data
+    const { access_token, user } = response.data
 
     localStorage.setItem('access_token', access_token)
-    localStorage.setItem('refresh_token', refresh_token)
     api.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
 
     setUser(user)
@@ -59,19 +58,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Ignore logout errors
     } finally {
       localStorage.removeItem('access_token')
-      localStorage.removeItem('refresh_token')
       delete api.defaults.headers.common['Authorization']
       setUser(null)
     }
   }
 
   const refreshToken = async () => {
-    const refresh_token = localStorage.getItem('refresh_token')
-    if (!refresh_token) {
-      throw new Error('No refresh token available')
-    }
-
-    const response = await api.post('/auth/refresh', { refresh_token })
+    // Refresh token is sent automatically via httpOnly cookie
+    const response = await api.post('/auth/refresh')
     const { access_token } = response.data
 
     localStorage.setItem('access_token', access_token)

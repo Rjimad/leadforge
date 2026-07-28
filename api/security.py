@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-import os
 from typing import Optional
+import os
 
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 from pydantic import BaseModel, Field
 
-from config import settings
 
 # Password hashing
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -27,6 +26,7 @@ class TokenData(BaseModel):
     email: str | None = None
     role: str = Field(default="user", description="User role")
     tenant_id: str | None = Field(None, description="Tenant ID for multi-tenancy")
+    type: str = Field(..., description="Token type (access or refresh)")
     exp: int | None = Field(None, description="Expiration timestamp")
 
 
@@ -81,7 +81,7 @@ def create_access_token(
         "email": email,
         "role": role,
         "tenant_id": tenant_id,
-        "exp": expire.timestamp(),
+        "exp": int(expire.timestamp()),
         "type": "access",
     }
 
@@ -103,7 +103,7 @@ def create_refresh_token(user_id: str) -> str:
 
     payload = {
         "sub": user_id,
-        "exp": expire.timestamp(),
+        "exp": int(expire.timestamp()),
         "type": "refresh",
     }
 
@@ -122,7 +122,7 @@ def decode_token(token: str) -> TokenData | None:
     try:
         payload = jwt.decode(token, get_public_key(), algorithms=[ALGORITHM])
         return TokenData(**payload)
-    except JWTError:
+    except (JWTError, Exception):
         return None
 
 

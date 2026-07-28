@@ -2,16 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-from typing import Any
-
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_database, get_current_user
-from api.responses import SuccessResponse
 from api.versioning import VersionedAPIRoute
 from database.models.issue import Issue
 from database.models.lead import Lead

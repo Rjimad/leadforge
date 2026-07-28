@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import AsyncGenerator, Optional
+from typing import Generator, Optional
 
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy.orm import Session
@@ -17,14 +17,17 @@ from database.connection import get_db
 # ============================================================================
 
 
-async def get_database() -> AsyncGenerator[Session, None]:
+def get_database() -> Generator[Session, None, None]:
     """Get database session dependency.
 
     Yields:
         Database session.
     """
-    async for db in get_db():
+    db = next(get_db())
+    try:
         yield db
+    finally:
+        db.close()
 
 
 # ============================================================================

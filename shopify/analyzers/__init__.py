@@ -29,7 +29,7 @@ class ShopifyThemeAnalyzer(BaseAnalyzer):
 
     name = "shopify_theme"
     description = "Shopify theme detection and analysis"
-    category = "shopify"
+    category = "shopify_theme"
 
     def __init__(self) -> None:
         """Initialize analyzer."""
@@ -128,7 +128,7 @@ class ShopifySEOAnalyzer(BaseAnalyzer):
 
     name = "shopify_seo"
     description = "Shopify-specific SEO analysis"
-    category = "shopify"
+    category = "shopify_seo"
 
     def __init__(self) -> None:
         """Initialize analyzer."""
@@ -179,7 +179,7 @@ class ShopifySchemaAnalyzer(BaseAnalyzer):
 
     name = "shopify_schema"
     description = "Shopify schema markup analysis"
-    category = "shopify"
+    category = "shopify_schema"
 
     def __init__(self) -> None:
         """Initialize analyzer."""
@@ -230,7 +230,7 @@ class ShopifyBestPracticesAnalyzer(BaseAnalyzer):
 
     name = "shopify_best_practices"
     description = "Shopify best practices analysis"
-    category = "shopify"
+    category = "shopify_best_practices"
 
     def __init__(self) -> None:
         """Initialize analyzer."""

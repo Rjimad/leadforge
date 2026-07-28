@@ -41,7 +41,14 @@ class AnalyzerRegistry:
 
         Args:
             analyzer_class: Analyzer class to register.
+
+        Raises:
+            ValueError: If a category is already registered.
         """
+        if analyzer_class.category in cls._analyzers:
+            raise ValueError(
+                f"Analyzer category '{analyzer_class.category}' is already registered"
+            )
         cls._analyzers[analyzer_class.category] = analyzer_class
         logger.debug(f"Registered analyzer: {analyzer_class.category}")
 

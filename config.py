@@ -6,7 +6,6 @@ All configuration is loaded from environment variables with sensible defaults.
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 from typing import Optional
 
@@ -116,6 +115,10 @@ class Settings(BaseSettings):
     rate_limit_requests_per_minute: int = Field(
         default=60, description="API rate limit per minute"
     )
+
+    # JWT Keys
+    jwt_private_key: str = Field(default="", description="JWT private key (RSA)")
+    jwt_public_key: str = Field(default="", description="JWT public key (RSA)")
 
     @field_validator("log_level")
     @classmethod

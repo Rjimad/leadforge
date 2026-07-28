@@ -18,7 +18,7 @@ from shopify.analyzers import (
 
 def register_shopify_analyzers() -> None:
     """Register all Shopify-specific analyzers with the main registry."""
-    AnalyzerRegistry.register(ShopifyThemeAnalyzer())
-    AnalyzerRegistry.register(ShopifySEOAnalyzer())
-    AnalyzerRegistry.register(ShopifySchemaAnalyzer())
-    AnalyzerRegistry.register(ShopifyBestPracticesAnalyzer())
+    AnalyzerRegistry.register(ShopifyThemeAnalyzer)
+    AnalyzerRegistry.register(ShopifySEOAnalyzer)
+    AnalyzerRegistry.register(ShopifySchemaAnalyzer)
+    AnalyzerRegistry.register(ShopifyBestPracticesAnalyzer)

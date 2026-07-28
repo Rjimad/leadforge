@@ -1,0 +1,333 @@
+.\api\auth.py:146:16: undefined name 'settings'
+.\api\dependencies.py:7:1: 'fastapi.HTTPException' imported but unused
+.\api\dependencies.py:212:28: undefined name 'Optional'
+.\api\main.py:46:23: undefined name 'settings'
+.\api\main.py:46:44: undefined name 'settings'
+.\api\main.py:50:28: undefined name 'settings'
+.\api\main.py:55:11: undefined name 'settings'
+.\api\main.py:57:13: undefined name 'settings'
+.\api\main.py:82:20: undefined name 'settings'
+.\api\main.py:138:17: undefined name 'settings'
+.\api\main.py:139:20: undefined name 'settings'
+.\api\middleware.py:83:27: undefined name 'os'
+.\api\pagination.py:5:1: 'typing.Generic' imported but unused
+.\api\schemas.py:8:1: 'pydantic.field_validator' imported but unused
+.\api\schemas.py:10:1: 'discovery.models.LeadStatus' imported but unused
+.\api\security.py:5:1: 'typing.Optional' imported but unused
+.\api\security.py:137:11: undefined name 'os'
+.\api\security.py:152:11: undefined name 'os'
+.\api\routers\api_keys.py:5:1: 'datetime.timedelta' imported but unused
+.\api\routers\audits.py:10:1: 'sqlalchemy.and_' imported but unused
+.\api\routers\audits.py:10:1: 'sqlalchemy.desc' imported but unused
+.\api\routers\audits.py:254:13: undefined name 'apply_sort'
+.\api\routers\automation.py:9:1: 'fastapi.HTTPException' imported but unused
+.\api\routers\automation.py:148:6: undefined name 'SuccessResponse'
+.\api\routers\automation.py:159:12: undefined name 'SuccessResponse'
+.\api\routers\automation.py:166:6: undefined name 'SuccessResponse'
+.\api\routers\automation.py:177:12: undefined name 'SuccessResponse'
+.\api\routers\billing.py:8:1: 'fastapi.HTTPException' imported but unused
+.\api\routers\campaigns.py:9:1: 'sqlalchemy.and_' imported but unused
+.\api\routers\campaigns.py:9:1: 'sqlalchemy.desc' imported but unused
+.\api\routers\campaigns.py:15:1: 'api.responses.SuccessResponse' imported but unused
+.\api\routers\campaigns.py:70:13: undefined name 'apply_sort'
+.\api\routers\campaigns.py:119:29: undefined name 'BaseModel'
+.\api\routers\campaigns.py:122:17: undefined name 'Field'
+.\api\routers\campaigns.py:125:24: undefined name 'BaseModel'
+.\api\routers\campaigns.py:128:15: undefined name 'Field'
+.\api\routers\campaigns.py:129:17: undefined name 'Field'
+.\api\routers\campaigns.py:130:19: undefined name 'Field'
+.\api\routers\campaigns.py:131:24: undefined name 'Field'
+.\api\routers\campaigns.py:132:23: undefined name 'Field'
+.\api\routers\campaigns.py:133:23: undefined name 'Field'
+.\api\routers\campaigns.py:136:24: undefined name 'BaseModel'
+.\api\routers\campaigns.py:139:15: undefined name 'Field'
+.\api\routers\campaigns.py:140:17: undefined name 'Field'
+.\api\routers\campaigns.py:141:19: undefined name 'Field'
+.\api\routers\campaigns.py:142:35: undefined name 'Field'
+.\api\routers\discover.py:13:1: 'api.schemas.LeadSummary' imported but unused
+.\api\routers\discover.py:257:6: undefined name 'SuccessResponse'
+.\api\routers\discover.py:285:12: undefined name 'SuccessResponse'
+.\api\routers\health.py:6:1: 'typing.Any' imported but unused
+.\api\routers\health.py:8:1: 'fastapi.Depends' imported but unused
+.\api\routers\health.py:21:19: undefined name 'Field'
+.\api\routers\health.py:22:20: undefined name 'Field'
+.\api\routers\health.py:23:22: undefined name 'Field'
+.\api\routers\health.py:24:30: undefined name 'Field'
+.\api\routers\health.py:30:19: undefined name 'Field'
+.\api\routers\health.py:31:30: undefined name 'Field'
+.\api\routers\health.py:53:25: undefined name 'settings'
+.\api\routers\health.py:71:17: undefined name 'settings'
+.\api\routers\health.py:90:9: 'pathlib.Path' imported but unused
+.\api\routers\leads.py:5:1: 'typing.Any' imported but unused
+.\api\routers\leads.py:8:1: 'sqlalchemy.and_' imported but unused
+.\api\routers\leads.py:8:1: 'sqlalchemy.desc' imported but unused
+.\api\routers\leads.py:69:13: undefined name 'apply_sort'
+.\api\routers\logs.py:5:1: 'datetime.datetime' imported but unused
+.\api\routers\logs.py:11:1: 'api.filters.IssueFilters' imported but unused
+.\api\routers\metrics.py:5:1: 'datetime.datetime' imported but unused
+.\api\routers\metrics.py:6:1: 'typing.Any' imported but unused
+.\api\routers\metrics.py:25:25: undefined name 'Field'
+.\api\routers\metrics.py:26:24: undefined name 'Field'
+.\api\routers\metrics.py:27:26: undefined name 'Field'
+.\api\routers\metrics.py:28:25: undefined name 'Field'
+.\api\routers\metrics.py:29:39: undefined name 'Field'
+.\api\routers\metrics.py:30:45: undefined name 'Field'
+.\api\routers\metrics.py:31:40: undefined name 'Field'
+.\api\routers\metrics.py:32:39: undefined name 'Field'
+.\api\routers\metrics.py:33:42: undefined name 'Field'
+.\api\routers\metrics.py:34:42: undefined name 'Field'
+.\api\routers\metrics.py:54:29: undefined name 'func'
+.\api\routers\metrics.py:55:28: undefined name 'func'
+.\api\routers\metrics.py:56:30: undefined name 'func'
+.\api\routers\metrics.py:57:29: undefined name 'func'
+.\api\routers\metrics.py:60:28: undefined name 'func'
+.\api\routers\metrics.py:61:34: undefined name 'func'
+.\api\routers\metrics.py:65:38: undefined name 'func'
+.\api\routers\metrics.py:72:31: undefined name 'func'
+.\api\routers\metrics.py:79:34: undefined name 'func'
+.\api\routers\metrics.py:86:34: undefined name 'func'
+.\api\routers\notifications.py:5:1: 'datetime.datetime' imported but unused
+.\api\routers\notifications.py:56:55: undefined name 'SuccessResponse'
+.\api\routers\notifications.py:62:6: undefined name 'SuccessResponse'
+.\api\routers\notifications.py:85:12: undefined name 'SuccessResponse'
+.\api\routers\notifications.py:88:41: undefined name 'SuccessResponse'
+.\api\routers\notifications.py:93:6: undefined name 'SuccessResponse'
+.\api\routers\notifications.py:104:12: undefined name 'SuccessResponse'
+.\api\routers\organizations.py:8:1: 'fastapi.HTTPException' imported but unused
+.\api\routers\organizations.py:20:17: undefined name 'Field'
+.\api\routers\organizations.py:26:15: undefined name 'Field'
+.\api\routers\organizations.py:27:17: undefined name 'Field'
+.\api\routers\organizations.py:28:23: undefined name 'Field'
+.\api\routers\outreach.py:6:1: 'typing.Any' imported but unused
+.\api\routers\outreach.py:9:1: 'pydantic.BaseModel' imported but unused
+.\api\routers\outreach.py:10:1: 'sqlalchemy.and_' imported but unused
+.\api\routers\outreach.py:16:1: 'database.models.lead.Lead' imported but unused
+.\api\routers\outreach.py:94:28: undefined name 'Email'
+.\api\routers\outreach.py:142:18: undefined name 'Email'
+.\api\routers\outreach.py:143:17: undefined name 'Email'
+.\api\routers\outreach.py:144:24: undefined name 'Email'
+.\api\routers\outreach.py:184:18: undefined name 'Email'
+.\api\routers\outreach.py:185:17: undefined name 'Email'
+.\api\routers\outreach.py:186:24: undefined name 'Email'
+.\api\routers\outreach.py:232:18: undefined name 'Email'
+.\api\routers\outreach.py:233:24: undefined name 'Email'
+.\api\routers\qualification.py:9:1: 'pydantic.BaseModel' imported but unused
+.\api\routers\qualification.py:236:19: undefined name 'desc'
+.\api\routers\reports.py:10:1: 'fastapi.Query' imported but unused
+.\api\routers\reports.py:11:1: 'pydantic.BaseModel' imported but unused
+.\api\routers\reports.py:75:9: 'sqlalchemy.orm.Session' imported but unused
+.\api\routers\reports.py:188:6: undefined name 'SuccessResponse'
+.\api\routers\reports.py:221:12: undefined name 'SuccessResponse'
+.\api\routers\stores.py:5:1: 'typing.Any' imported but unused
+.\api\routers\stores.py:8:1: 'sqlalchemy.desc' imported but unused
+.\api\routers\stores.py:63:13: undefined name 'apply_sort'
+.\api\routers\team.py:8:1: 'fastapi.HTTPException' imported but unused
+.\api\routers\team.py:20:15: undefined name 'Field'
+.\api\routers\team.py:21:18: undefined name 'Field'
+.\api\routers\team.py:22:17: undefined name 'Field'
+.\api\routers\team.py:23:23: undefined name 'Field'
+.\api\routers\team.py:29:18: undefined name 'Field'
+.\api\routers\team.py:30:17: undefined name 'Field'
+.\automation\job_runner.py:10:1: 'datetime.datetime' imported but unused
+.\automation\job_runner.py:11:1: 'typing.Callable' imported but unused
+.\automation\job_runner.py:11:1: 'typing.Coroutine' imported but unused
+.\automation\job_runner.py:13:1: 'automation.models.JobStatus' imported but unused
+.\automation\job_runner.py:86:14: undefined name 'ScheduledJob'
+.\automation\pipeline.py:9:1: 'datetime.datetime' imported but unused
+.\automation\queue.py:14:1: 'datetime.datetime' imported but unused
+.\automation\retry_manager.py:10:1: 'time' imported but unused
+.\automation\retry_manager.py:130:17: local variable 'retry_count' is assigned to but never used
+.\automation\scheduler.py:11:1: 'typing.Callable' imported but unused
+.\automation\scheduler.py:11:1: 'typing.Coroutine' imported but unused
+.\automation\scheduler.py:13:1: 'automation.models.JobStatus' imported but unused
+.\automation\scheduler.py:195:28: undefined name 'timedelta'
+.\automation\scheduler.py:198:28: undefined name 'timedelta'
+.\automation\scheduler.py:201:28: undefined name 'timedelta'
+.\automation\scheduler.py:212:33: undefined name 'timedelta'
+.\automation\scheduler.py:218:25: undefined name 'timedelta'
+.\automation\workflow.py:8:1: 'asyncio' imported but unused
+.\automation\workflow.py:11:1: 'typing.Callable' imported but unused
+.\automation\workflow.py:11:1: 'typing.Coroutine' imported but unused
+.\automation\workflow.py:13:1: 'automation.models.LeadProcessingState' imported but unused
+.\automation\workflow.py:146:10: undefined name 'StepResult'
+.\automation\workflow.py:156:18: undefined name 'StepResult'
+.\core\classifier.py:8:1: 'typing.Optional' imported but unused
+.\core\crawler.py:14:1: 'pydantic.BaseModel' imported but unused
+.\core\crawler.py:91:32: undefined name 'field'
+.\core\crawler.py:200:9: 'uuid' imported but unused
+.\core\crawler.py:464:57: undefined name 'BeautifulSoup'
+.\core\orchestrator.py:10:1: 'uuid.UUID' imported but unused
+.\core\orchestrator.py:14:1: 'config.settings' imported but unused
+.\core\orchestrator.py:15:1: 'core.crawler.CrawlResult' imported but unused
+.\core\orchestrator.py:25:5: 'analyzers.base.BaseAnalyzer' imported but unused
+.\core\orchestrator.py:68:9: 'uuid.uuid4' imported but unused
+.\core\orchestrator.py:150:67: undefined name 'CrawledPage'
+.\core\orchestrator.py:263:9: 'sqlalchemy.func' imported but unused
+.\database\connection.py:8:1: 'pathlib.Path' imported but unused
+.\database\connection.py:49:5: 'database.models.store' imported but unused
+.\database\connection.py:49:5: 'database.models.page' imported but unused
+.\database\connection.py:49:5: 'database.models.issue' imported but unused
+.\database\connection.py:49:5: 'database.models.report' imported but unused
+.\database\connection.py:49:5: 'database.models.email' imported but unused
+.\database\connection.py:49:5: 'database.models.log' imported but unused
+.\database\connection.py:49:5: 'database.models.lead' imported but unused
+.\database\models\email.py:9:1: 'sqlalchemy.Integer' imported but unused
+.\database\models\issue.py:9:1: 'sqlalchemy.Integer' imported but unused
+.\database\models\issue.py:18:1: 'sqlalchemy.orm.relationship' imported but unused
+.\database\models\lead.py:9:1: 'sqlalchemy.Integer' imported but unused
+.\database\models\log.py:9:1: 'sqlalchemy.Boolean' imported but unused
+.\database\models\log.py:9:1: 'sqlalchemy.Float' imported but unused
+.\database\models\page.py:9:1: 'sqlalchemy.Float' imported but unused
+.\database\models\page.py:18:1: 'sqlalchemy.orm.relationship' imported but unused
+.\database\models\store.py:9:1: 'sqlalchemy.Boolean' imported but unused
+.\discovery\deduplicator.py:5:1: 'typing.Any' imported but unused
+.\discovery\filters.py:5:1: 're' imported but unused
+.\discovery\shopify_detector.py:6:1: 'typing.Any' imported but unused
+.\discovery\shopify_detector.py:7:1: 'urllib.parse.urlparse' imported but unused
+.\discovery\providers\bing_search_provider.py:7:1: 're' imported but unused
+.\discovery\providers\bing_search_provider.py:194:31: undefined name 'AuthenticationError'
+.\discovery\providers\brave_search_provider.py:195:31: undefined name 'AuthenticationError'
+.\discovery\providers\business_directory_provider.py:14:1: 'discovery.providers.rate_limiter.ProviderError' imported but unused
+.\discovery\providers\business_directory_provider.py:57:9: local variable 'language' is assigned to but never used
+.\discovery\providers\business_directory_provider.py:59:9: local variable 'keywords' is assigned to but never used
+.\discovery\providers\rate_limiter.py:8:1: 'typing.Any' imported but unused
+.\discovery\providers\shopify_directory_provider.py:15:1: 'discovery.providers.rate_limiter.ProviderError' imported but unused
+.\discovery\providers\shopify_directory_provider.py:82:9: local variable 'language' is assigned to but never used
+.\discovery\providers\shopify_directory_provider.py:84:9: local variable 'keywords' is assigned to but never used
+.\evidence\collector.py:9:1: 'typing.Any' imported but unused
+.\evidence\collector.py:10:1: 'urllib.parse.urlparse' imported but unused
+.\evidence\extractor.py:8:1: 'typing.Any' imported but unused
+.\evidence\extractor.py:9:1: 'urllib.parse.urlparse' imported but unused
+.\evidence\matcher.py:11:1: 'evidence.models.Evidence' imported but unused
+.\evidence\matcher.py:11:1: 'evidence.models.EvidenceStrength' imported but unused
+.\evidence\models.py:394:22: f-string is missing placeholders
+.\evidence\report_builder.py:12:1: 'evidence.validate.ValidationResult' imported but unused
+.\evidence\report_builder.py:216:13: local variable 'evidence_list' is assigned to but never used
+.\evidence\validate.py:11:1: 'evidence.models.Evidence' imported but unused
+.\exporters\csv.py:7:1: 'typing.Any' imported but unused
+.\exporters\json.py:7:1: 'typing.Any' imported but unused
+.\exporters\sheets.py:5:1: 'typing.Any' imported but unused
+.\models\normalized_page.py:192:41: undefined name 'BeautifulSoup'
+.\models\normalized_page.py:215:27: undefined name 'BeautifulSoup'
+.\models\schemas.py:8:1: 'typing.Any' imported but unused
+.\qualification\qualification_engine.py:15:1: 'qualification.models.ContactReadiness' imported but unused
+.\qualification\qualification_engine.py:15:1: 'qualification.models.OutreachContext' imported but unused
+.\qualification\qualification_engine.py:15:1: 'qualification.models.PriorityAssessment' imported but unused
+.\reports\generator.py:194:37: undefined name 'Issue'
+.\reports\pdf.py:8:1: 'sqlalchemy.orm.Session' imported but unused
+.\reports\pdf.py:11:1: 'database.models.store.Store' imported but unused
+.\schemas\email.py:5:1: 'pydantic.Field' imported but unused
+.\schemas\page.py:5:1: 'pydantic.Field' imported but unused
+.\schemas\report.py:5:1: 'pydantic.Field' imported but unused
+.\scoring\confidence_engine.py:8:1: 'typing.Any' imported but unused
+.\shopify\collection_structure_analyzer.py:8:1: 're' imported but unused
+.\shopify\integration.py:10:1: 'shopify.registry.ShopifyAnalyzerRegistry' imported but unused
+.\shopify\liquid_analyzer.py:10:1: 'dataclasses.field' imported but unused
+.\shopify\logging_config.py:9:1: 'typing.Any' imported but unused
+.\shopify\product_catalog_analyzer.py:9:1: 're' imported but unused
+.\shopify\prompts.py:10:27: undefined name 'Any'
+.\shopify\prompts.py:11:33: undefined name 'Any'
+.\shopify\prompts.py:67:27: undefined name 'Any'
+.\shopify\prompts.py:68:33: undefined name 'Any'
+.\shopify\shopify_opportunities.py:10:1: 'dataclasses.field' imported but unused
+.\shopify\shopify_seo.py:9:1: 'dataclasses.field' imported but unused
+.\shopify\theme_analyzer.py:10:1: 'shopify.theme_detector.ThemeDetection' imported but unused
+.\shopify\theme_analyzer.py:11:1: 'shopify.theme_app_detector.AppDetection' imported but unused
+.\shopify\theme_analyzer.py:12:1: 'shopify.theme_capabilities.CapabilityDetection' imported but unused
+.\shopify\theme_analyzer.py:13:1: 'shopify.liquid_analyzer.LiquidIssue' imported but unused
+.\shopify\theme_detector.py:12:1: 'urllib.parse.urlparse' imported but unused
+.\shopify\theme_detector.py:194:13: f-string is missing placeholders
+.\shopify\theme_detector.py:195:13: f-string is missing placeholders
+.\shopify\analyzers\registry.py:8:1: 'typing.Any' imported but unused
+.\shopify\analyzers\__init__.py:14:1: 'shopify.product_catalog_analyzer.ProductCatalogAnalyzer' imported but unused
+.\shopify\analyzers\__init__.py:15:1: 'shopify.collection_structure_analyzer.CollectionStructureAnalyzer' imported but unused
+.\shopify\analyzers\__init__.py:16:1: 'shopify.navigation_analyzer.NavigationAnalyzer' imported but unused
+.\shopify\analyzers\__init__.py:17:1: 'shopify.search_filter_analyzer.SearchFilterAnalyzer' imported but unused
+.\shopify\analyzers\__init__.py:18:1: 'shopify.media_analyzer.MediaAnalyzer' imported but unused
+.\shopify\analyzers\__init__.py:19:1: 'shopify.inventory_analyzer.InventoryAnalyzer' imported but unused
+.\shopify\analyzers\__init__.py:20:1: 'shopify.checkout_analyzer.CheckoutAnalyzer' imported but unused
+.\shopify\analyzers\__init__.py:24:1: 'shopify.shopify_opportunities.ShopifyOpportunities' imported but unused
+.\tests\conftest.py:6:1: 'sys' imported but unused
+.\tests\test_analyzers.py:8:1: 'analyzers.base.Issue' imported but unused
+.\tests\test_automation_integration.py:6:1: 'pytest' imported but unused
+.\tests\test_automation_integration.py:7:1: 'unittest.mock.MagicMock' imported but unused
+.\tests\test_automation_integration.py:7:1: 'unittest.mock.patch' imported but unused
+.\tests\test_automation_integration.py:9:1: 'automation.models.StepResult' imported but unused
+.\tests\test_automation_integration.py:9:1: 'automation.models.PipelineRun' imported but unused
+.\tests\test_automation_integration.py:9:1: 'automation.models.QueueTask' imported but unused
+.\tests\test_automation_integration.py:19:1: 'automation.retry_manager.RetryPolicy' imported but unused
+.\tests\test_automation_integration.py:158:9: local variable 'collector' is assigned to but never used
+.\tests\test_automation_integration.py:187:9: local variable 'scheduler' is assigned to but never used
+.\tests\test_automation_models.py:5:1: 'pytest' imported but unused
+.\tests\test_buying_signals.py:5:1: 'pytest' imported but unused
+.\tests\test_buying_signals.py:8:1: 'qualification.models.BuyingSignal' imported but unused
+.\tests\test_cache.py:9:1: 'utils.cache.CacheEntry' imported but unused
+.\tests\test_classifier.py:5:1: 'pytest' imported but unused
+.\tests\test_cli.py:5:1: 'sys' imported but unused
+.\tests\test_cli.py:6:1: 'pathlib.Path' imported but unused
+.\tests\test_cli.py:9:1: 'pytest' imported but unused
+.\tests\test_cli.py:126:13: local variable 'result' is assigned to but never used
+.\tests\test_cli_automation.py:5:1: 'pytest' imported but unused
+.\tests\test_contact_readiness.py:5:1: 'pytest' imported but unused
+.\tests\test_crawler.py:6:1: 'unittest.mock.AsyncMock' imported but unused
+.\tests\test_database.py:5:1: 'pytest' imported but unused
+.\tests\test_database.py:7:1: 'database.connection.Base' imported but unused
+.\tests\test_database.py:7:1: 'database.connection.get_db' imported but unused
+.\tests\test_database.py:7:1: 'database.connection.init_db' imported but unused
+.\tests\test_deduplicator.py:5:1: 'pytest' imported but unused
+.\tests\test_deduplicator.py:8:1: 'discovery.models.LeadStatus' imported but unused
+.\tests\test_discovery_models.py:5:1: 'pytest' imported but unused
+.\tests\test_evidence.py:5:1: 'pytest' imported but unused
+.\tests\test_exporters.py:7:1: 'os' imported but unused
+.\tests\test_exporters.py:11:1: 'unittest.mock.MagicMock' imported but unused
+.\tests\test_filters.py:5:1: 'pytest' imported but unused
+.\tests\test_filters.py:8:1: 'discovery.models.LeadStatus' imported but unused
+.\tests\test_job_runner.py:7:1: 'unittest.mock.AsyncMock' imported but unused
+.\tests\test_job_runner.py:7:1: 'unittest.mock.patch' imported but unused
+.\tests\test_lead_scorer.py:8:1: 'discovery.models.LeadStatus' imported but unused
+.\tests\test_metrics.py:6:1: 'datetime.datetime' imported but unused
+.\tests\test_models.py:5:1: 'pytest' imported but unused
+.\tests\test_models.py:9:1: 'scoring.models.ScoredIssue' imported but unused
+.\tests\test_new_providers.py:5:1: 'json' imported but unused
+.\tests\test_new_providers.py:6:1: 'logging' imported but unused
+.\tests\test_new_providers.py:11:1: 'discovery.models.Lead' imported but unused
+.\tests\test_new_providers.py:11:1: 'discovery.models.LeadStatus' imported but unused
+.\tests\test_orchestrator.py:6:1: 'unittest.mock.AsyncMock' imported but unused
+.\tests\test_orchestrator.py:6:1: 'unittest.mock.MagicMock' imported but unused
+.\tests\test_orchestrator.py:11:1: 'database.models.page.Page' imported but unused
+.\tests\test_outreach_context.py:5:1: 'pytest' imported but unused
+.\tests\test_pain_score.py:5:1: 'pytest' imported but unused
+.\tests\test_pipeline.py:5:1: 'asyncio' imported but unused
+.\tests\test_pipeline.py:8:1: 'unittest.mock.AsyncMock' imported but unused
+.\tests\test_pipeline.py:8:1: 'unittest.mock.MagicMock' imported but unused
+.\tests\test_pipeline.py:10:1: 'automation.models.LeadProcessingState' imported but unused
+.\tests\test_pipeline.py:10:1: 'automation.models.PipelineStep' imported but unused
+.\tests\test_pipeline.py:12:1: 'automation.state_machine.LeadStateMachine' imported but unused
+.\tests\test_pipeline.py:13:1: 'automation.workflow.WorkflowEngine' imported but unused
+.\tests\test_priority_engine.py:5:1: 'pytest' imported but unused
+.\tests\test_providers.py:8:1: 'pathlib.Path' imported but unused
+.\tests\test_qualification_engine.py:5:1: 'pytest' imported but unused
+.\tests\test_qualification_engine.py:6:1: 'unittest.mock.MagicMock' imported but unused
+.\tests\test_qualification_models.py:5:1: 'pytest' imported but unused
+.\tests\test_reports.py:15:1: 'reports.generator.ReportGenerator' imported but unused
+.\tests\test_retry_manager.py:7:1: 'unittest.mock.AsyncMock' imported but unused
+.\tests\test_retry_manager.py:7:1: 'unittest.mock.MagicMock' imported but unused
+.\tests\test_scheduler.py:5:1: 'asyncio' imported but unused
+.\tests\test_scheduler.py:8:1: 'unittest.mock.AsyncMock' imported but unused
+.\tests\test_scheduler.py:8:1: 'unittest.mock.MagicMock' imported but unused
+.\tests\test_scheduler.py:8:1: 'unittest.mock.patch' imported but unused
+.\tests\test_scoring.py:8:1: 'scoring.models.ScoredIssue' imported but unused
+.\tests\test_validators.py:5:1: 'pytest' imported but unused
+.\tests\test_workflow.py:5:1: 'asyncio' imported but unused
+.\tests\test_workflow.py:8:1: 'unittest.mock.MagicMock' imported but unused
+.\tests\test_workflow.py:10:1: 'automation.models.JobStatus' imported but unused
+.\tests\test_workflow.py:10:1: 'automation.models.LeadProcessingState' imported but unused
+.\tests\test_workflow.py:11:1: 'automation.retry_manager.RetryManager' imported but unused
+.\tests\test_workflow.py:12:1: 'automation.state_machine.LeadStateMachine' imported but unused
+.\tests\api\test_api.py:9:1: 'api.security.hash_password' imported but unused
+.\utils\cache.py:10:1: 'os' imported but unused
+.\utils\cache.py:14:1: 'typing.Optional' imported but unused
+.\utils\helpers.py:5:1: 're' imported but unused
+.\utils\helpers.py:8:1: 'uuid.UUID' imported but unused
+.\utils\validators.py:5:1: 're' imported but unused
+.\utils\validators.py:6:1: 'typing.Any' imported but unused

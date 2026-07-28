@@ -5,11 +5,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 
 from api.dependencies import get_current_user
-from api.responses import SuccessResponse
 from api.versioning import VersionedAPIRoute
 
 router = APIRouter(prefix="/organizations", tags=["Organizations"], route_class=VersionedAPIRoute)

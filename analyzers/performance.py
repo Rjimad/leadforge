@@ -140,7 +140,7 @@ class PerformanceAnalyzer(BaseAnalyzer):
     def _check_javascript(self, soup: BeautifulSoup, page: NormalizedPage) -> None:
         """Check for JavaScript-heavy pages."""
         scripts = soup.find_all("script")
-        inline_scripts = [s for s in scripts if not s.get("src")]
+        [s for s in scripts if not s.get("src")]
 
         if len(scripts) > 20:
             evidence = EvidenceCollection()
@@ -173,7 +173,7 @@ class PerformanceAnalyzer(BaseAnalyzer):
 
     def _check_css(self, soup: BeautifulSoup, page: NormalizedPage) -> None:
         """Check for CSS issues."""
-        styles = soup.find_all("style")
+        soup.find_all("style")
         style_attrs = soup.find_all(attrs={"style": True})
 
         inline_styles = len(style_attrs)

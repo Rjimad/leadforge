@@ -7,14 +7,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 
-from api.dependencies import get_current_user, get_report_generator
-from api.responses import SuccessResponse
+from api.dependencies import get_current_user, get_database, get_report_generator
+from api.responses import JobResponse, PaginatedResponse, SuccessResponse
 from api.schemas import ReportDetail, ReportRequest, ReportResponse, ReportSummary
 from api.versioning import VersionedAPIRoute
-from config import settings
+from sqlalchemy.orm import Session
+from api.pagination import PaginationParams, paginate
 
 router = APIRouter(prefix="/reports", tags=["Reports"], route_class=VersionedAPIRoute)
 
@@ -71,7 +71,6 @@ def _run_report_job(job_id: str, generator: Any, request: ReportRequest) -> None
 
         # Get store (simplified for demo)
         from database.models.store import Store
-        from sqlalchemy.orm import Session
         from database.connection import SessionLocal
 
         db = SessionLocal()

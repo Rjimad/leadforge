@@ -2,7 +2,7 @@
 
 from .automation import router as automation_router
 from .audits import router as audits_router
-from .auth import router as auth_router
+from api.auth import router as auth_router
 from .api_keys import router as api_keys_router
 from .billing import router as billing_router
 from .campaigns import router as campaigns_router

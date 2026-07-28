@@ -7,14 +7,13 @@ from datetime import datetime
 from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
-from sqlalchemy import and_, desc, func
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_analysis_orchestrator, get_current_user, get_database
 from api.filters import IssueFilters, apply_sort
 from api.pagination import PaginationParams, paginate
-from api.responses import PaginatedResponse, SuccessResponse
-from api.schemas import AuditRequest, AuditResponse, AuditSummary, IssueDetail, IssueSummary
+from api.responses import JobResponse, PaginatedResponse, SuccessResponse
+from api.schemas import AuditRequest, AuditResponse, AuditSummary, IssueSummary
 from api.versioning import VersionedAPIRoute
 from database.models.issue import Issue
 from database.models.store import Store

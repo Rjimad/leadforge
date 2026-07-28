@@ -2,10 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from sqlalchemy import desc, func
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_database, get_current_user

@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from api.dependencies import get_database, get_current_user
-from api.filters import IssueFilters, apply_sort
 from api.pagination import PaginationParams, paginate
-from api.responses import PaginatedResponse, SuccessResponse
+from api.responses import PaginatedResponse
 from api.versioning import VersionedAPIRoute
 from database.models.log import Log
 

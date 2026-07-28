@@ -7,11 +7,10 @@ from datetime import datetime
 from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
-from pydantic import BaseModel, Field
 
 from api.dependencies import get_current_user, get_discovery_engine
 from api.responses import JobResponse, SuccessResponse
-from api.schemas import DiscoverRequest, DiscoverResponse, LeadDetail, LeadSummary
+from api.schemas import DiscoverRequest, DiscoverResponse, LeadDetail
 from api.versioning import VersionedAPIRoute
 
 router = APIRouter(prefix="/discover", tags=["Discovery"], route_class=VersionedAPIRoute)

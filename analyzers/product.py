@@ -58,7 +58,7 @@ class ProductAnalyzer(BaseAnalyzer):
 
         # Extract evidence using the evidence engine
         image_evidence = self.evidence_collector.collect_images(soup, page.url, self.__class__.__name__)
-        form_evidence = self.evidence_collector.collect_forms(soup, page.url, self.__class__.__name__)
+        self.evidence_collector.collect_forms(soup, page.url, self.__class__.__name__)
 
         self._check_description(soup, page)
         self._check_images(soup, page, image_evidence)

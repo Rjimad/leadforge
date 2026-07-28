@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import datetime, timedelta
-from typing import Any, Callable, Coroutine, Optional
+from datetime import datetime
+from typing import Any, Callable, Coroutine
 
 from automation.models import JobStatus, ScheduledJob
 

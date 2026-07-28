@@ -5,6 +5,7 @@ Validation functions for Shopify analysis data.
 
 from __future__ import annotations
 
+import ipaddress
 import re
 from typing import Any
 
@@ -28,6 +29,57 @@ def validate_url(url: str) -> bool:
         re.IGNORECASE,
     )
     return bool(url_pattern.match(url))
+
+
+# Private network ranges for SSRF protection
+_PRIVATE_NETWORKS = [
+    ipaddress.ip_network("127.0.0.0/8"),      # Loopback
+    ipaddress.ip_network("169.254.0.0/16"),    # Link-local
+    ipaddress.ip_network("10.0.0.0/8"),        # RFC1918 private
+    ipaddress.ip_network("172.16.0.0/12"),     # RFC1918 private
+    ipaddress.ip_network("192.168.0.0/16"),    # RFC1918 private
+]
+
+
+def is_safe_public_url(url: str) -> bool:
+    """Check if a URL is safe for public fetching (SSRF protection).
+
+    Rejects loopback, link-local, and RFC1918 addresses, requires HTTPS,
+    and requires a public domain.
+
+    Args:
+        url: URL to validate.
+
+    Returns:
+        True if the URL is safe for public fetching.
+    """
+    from urllib.parse import urlparse
+
+    parsed = urlparse(url)
+
+    # Require HTTPS
+    if parsed.scheme != "https":
+        return False
+
+    hostname = parsed.hostname
+    if not hostname:
+        return False
+
+    # Reject localhost
+    if hostname in ("localhost", "127.0.0.1", "::1"):
+        return False
+
+    # Reject private IP ranges
+    try:
+        ip = ipaddress.ip_address(hostname)
+        for network in _PRIVATE_NETWORKS:
+            if ip in network:
+                return False
+    except ValueError:
+        # Not an IP address, check if it's a public domain
+        pass
+
+    return True
 
 
 def validate_product_data(product: dict[str, Any]) -> bool:

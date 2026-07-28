@@ -2,16 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from sqlalchemy import and_, desc, func
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_database, get_current_user
 from api.filters import LeadFilters, apply_sort
 from api.pagination import PaginationParams, paginate
-from api.responses import PaginatedResponse, SuccessResponse
+from api.responses import PaginatedResponse
 from api.schemas import LeadDetail, LeadSummary
 from api.versioning import VersionedAPIRoute
 from database.models.lead import Lead

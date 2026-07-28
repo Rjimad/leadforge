@@ -6,8 +6,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, BackgroundTasks, Depends, Request
 
 from api.dependencies import get_current_user, get_pipeline
 from api.responses import SuccessResponse

@@ -6,14 +6,14 @@ All analyzers inherit from this base class.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
 from typing import Any
 
 from sqlalchemy.orm import Session
 
 from database.models.store import Store
-from models.evidence import Evidence, EvidenceCollection, EvidenceStrength
+from models.evidence import EvidenceCollection
 from models.normalized_page import NormalizedPage
 from scoring.confidence_engine import ConfidenceEngine
 from utils.logging_config import get_logger

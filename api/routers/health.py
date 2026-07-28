@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Request
 from pydantic import BaseModel, Field
+from sqlalchemy import text
 
 from api.responses import HealthResponse, ReadinessResponse
-from api.versioning import VersionedAPIRoute
 from config import settings
+from api.versioning import VersionedAPIRoute
 
 router = APIRouter(tags=["Health"], route_class=VersionedAPIRoute)
 
@@ -44,7 +44,7 @@ async def health_check(request: Request) -> HealthResponse:
     try:
         from database.connection import engine
         with engine.connect() as conn:
-            conn.execute("SELECT 1")
+            conn.execute(text("SELECT 1"))
         checks["database"] = "healthy"
     except Exception as e:
         checks["database"] = f"unhealthy: {str(e)}"
@@ -87,7 +87,6 @@ async def readiness_check(request: Request) -> ReadinessResponse:
     try:
         from alembic import command
         from alembic.config import Config
-        from pathlib import Path
 
         alembic_cfg = Config("alembic.ini")
         command.current(alembic_cfg)
@@ -99,7 +98,7 @@ async def readiness_check(request: Request) -> ReadinessResponse:
     try:
         from database.connection import engine
         with engine.connect() as conn:
-            conn.execute("SELECT 1")
+            conn.execute(text("SELECT 1"))
         checks["database"] = "ready"
     except Exception as e:
         checks["database"] = f"not_ready: {str(e)}"

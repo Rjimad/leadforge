@@ -8,9 +8,9 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import datetime
-from typing import Any, Callable, Coroutine, Optional
+from typing import Any, Callable, Coroutine
 
-from automation.models import JobStatus, PipelineRun, ScheduledJob
+from automation.models import JobStatus, PipelineRun
 from automation.pipeline import Pipeline
 from automation.retry_manager import RetryManager
 

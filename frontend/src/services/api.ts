@@ -30,22 +30,17 @@ api.interceptors.response.use(
       originalRequest._retry = true
 
       try {
-        const refreshToken = localStorage.getItem('refresh_token')
-        if (refreshToken) {
-          const response = await axios.post('/api/v1/auth/refresh', {
-            refresh_token: refreshToken,
-          })
+        // Refresh token is sent automatically via httpOnly cookie
+        const response = await axios.post('/api/v1/auth/refresh')
 
-          const { access_token } = response.data
-          localStorage.setItem('access_token', access_token)
-          api.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
+        const { access_token } = response.data
+        localStorage.setItem('access_token', access_token)
+        api.defaults.headers.common['Authorization'] = `Bearer ${access_token}`
 
-          originalRequest.headers['Authorization'] = `Bearer ${access_token}`
-          return api(originalRequest)
-        }
+        originalRequest.headers['Authorization'] = `Bearer ${access_token}`
+        return api(originalRequest)
       } catch (refreshError) {
         localStorage.removeItem('access_token')
-        localStorage.removeItem('refresh_token')
         delete api.defaults.headers.common['Authorization']
         window.location.href = '/login'
       }

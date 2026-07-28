@@ -6,16 +6,8 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from config import settings
 
-from api.dependencies import (
-    get_analysis_orchestrator,
-    get_discovery_engine,
-    get_gemini_client,
-    get_pipeline,
-    get_qualification_engine,
-    get_report_generator,
-)
 from api.middleware import setup_middleware
 from api.routers import (
     automation_router,
@@ -37,7 +29,6 @@ from api.routers import (
     stores_router,
     team_router,
 )
-from config import settings
 from database.connection import init_db
 from utils.logging_config import setup_logging
 
@@ -109,24 +100,27 @@ async def readiness() -> dict[str, bool]:
 # ============================================================================
 
 
-# Include routers
-app.include_router(auth_router)
-app.include_router(api_keys_router)
-app.include_router(billing_router)
-app.include_router(campaigns_router)
-app.include_router(discover_router)
+# Include routers (API routes under /api/v1 prefix)
+app.include_router(auth_router, prefix="/api/v1")
+app.include_router(api_keys_router, prefix="/api/v1")
+app.include_router(billing_router, prefix="/api/v1")
+app.include_router(campaigns_router, prefix="/api/v1")
+app.include_router(discover_router, prefix="/api/v1")
+app.include_router(leads_router, prefix="/api/v1")
+app.include_router(logs_router, prefix="/api/v1")
+app.include_router(metrics_router, prefix="/api/v1")
+app.include_router(notifications_router, prefix="/api/v1")
+app.include_router(organizations_router, prefix="/api/v1")
+app.include_router(outreach_router, prefix="/api/v1")
+app.include_router(qualification_router, prefix="/api/v1")
+app.include_router(reports_router, prefix="/api/v1")
+app.include_router(stores_router, prefix="/api/v1")
+app.include_router(team_router, prefix="/api/v1")
+app.include_router(automation_router, prefix="/api/v1")
+app.include_router(audits_router, prefix="/api/v1")
+
+# Health endpoints (unversioned)
 app.include_router(health_router)
-app.include_router(leads_router)
-app.include_router(logs_router)
-app.include_router(metrics_router)
-app.include_router(notifications_router)
-app.include_router(organizations_router)
-app.include_router(outreach_router)
-app.include_router(qualification_router)
-app.include_router(reports_router)
-app.include_router(stores_router)
-app.include_router(team_router)
-app.include_router(automation_router)
 
 
 # ============================================================================

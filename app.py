@@ -7,10 +7,9 @@ This is the main CLI entry point for the application.
 from __future__ import annotations
 
 import asyncio
-import os
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 from automation.models import TaskStatus
 
@@ -23,9 +22,26 @@ from rich.table import Table
 from config import settings
 from core.orchestrator import AnalysisOrchestrator
 from database.connection import get_db, init_db
+from database.models.email import Email
+from database.models.lead import Lead
+from database.models.page import Page
+from database.models.report import Report
+from discovery.models import LeadStatus
+from discovery.providers import (
+    BingSearchProvider,
+    BraveSearchProvider,
+    BusinessDirectoryProvider,
+    CommonCrawlProvider,
+    CSVProvider,
+    DirectoryProvider,
+    ManualProvider,
+    SearchProvider,
+    ShopifyDirectoryProvider,
+)
 from exporters.csv import CSVExporter
 from exporters.json import JSONExporter
 from exporters.sheets import GoogleSheetsExporter
+from qualification.models import QualifiedLead
 from reports.generator import ReportGenerator
 from utils.logging_config import setup_logging
 from utils.validators import URLValidator
@@ -244,10 +260,10 @@ def batch(
             for i, url in enumerate(valid_urls, 1):
                 with Progress(
                     SpinnerColumn(),
-                    TextColumn(f"[progress.description]Processing {i}/{len(valid_urls)}: {url}"),
+                    TextColumn("[progress.description]Processing {}/{}: {}"),
                     console=console,
                 ) as progress:
-                    task = progress.add_task("Analyzing...", total=None)
+                    progress.add_task("Analyzing...", total=None)
                     store = await orchestrator.analyze_store(db, url)
 
                     if store.analysis_status == "completed":
@@ -257,7 +273,7 @@ def batch(
                     else:
                         console.print(f"[red]✗ Failed: {url}[/red]")
 
-        console.print(f"\n[bold green]Batch analysis complete![/bold green]")
+        console.print("\n[bold green]Batch analysis complete![/bold green]")
         console.print(f"Processed {len(valid_urls)} stores")
 
     asyncio.run(run_batch())
@@ -826,7 +842,7 @@ def qualify_batch(
                     console.print(f"[red]Error qualifying {store.domain}: {e}[/red]")
                     rejected_count += 1
 
-        console.print(f"\n[bold green]Batch qualification complete![/bold green]")
+        console.print("\n[bold green]Batch qualification complete![/bold green]")
         console.print(f"  Qualified: {qualified_count}")
         console.print(f"  Rejected: {rejected_count}")
 
@@ -842,7 +858,6 @@ def qualify_stats() -> None:
 
     with next(get_db()) as db:
         from database.models.lead import Lead
-        from sqlalchemy import func
 
         total_leads = db.query(Lead).count()
         qualified_leads = db.query(Lead).filter(Lead.qualification_score.isnot(None)).count()
@@ -912,7 +927,7 @@ def _display_qualification_results(qualified_lead: QualifiedLead) -> None:
     Args:
         qualified_lead: Qualified lead to display.
     """
-    from rich.panel import Panel
+    pass
 
     # Overview
     console.print("\n[bold green]Qualification Complete![/bold green]\n")
@@ -1337,12 +1352,8 @@ def discover(
 
     from discovery.engine import DiscoveryEngine
     from discovery.filters import FilterConfig
-    from discovery.providers import (
-        CSVProvider, ManualProvider, SearchProvider, DirectoryProvider,
-        BingSearchProvider, BraveSearchProvider, CommonCrawlProvider,
-        BusinessDirectoryProvider, ShopifyDirectoryProvider,
-    )
-    from database.models.lead import Lead, LeadStatus
+    from database.models.lead import Lead
+    from discovery.models import LeadStatus
     from database.connection import get_db
 
     # Initialize discovery engine
@@ -1384,7 +1395,7 @@ def discover(
     qualified = [r for r in results if r.priority_score and r.priority_score.score >= min_priority]
     rejected = [r for r in results if r.priority_score and r.priority_score.score < min_priority]
 
-    console.print(f"\n[bold green]Discovery Complete![/bold green]")
+    console.print("\n[bold green]Discovery Complete![/bold green]")
     console.print(f"  Total discovered: {len(results)}")
     console.print(f"  Qualified: {len(qualified)}")
     console.print(f"  Rejected: {len(rejected)}")
@@ -1446,7 +1457,7 @@ def discover(
                 console.print(f"\n[green]Saved {saved_count} leads to database[/green]")
 
     if rejected:
-        console.print(f"\n[dim]Rejected leads (below priority threshold):[/dim]")
+        console.print("\n[dim]Rejected leads (below priority threshold):[/dim]")
         for lead in rejected:
             score = lead.priority_score.score if lead.priority_score else 0
             console.print(f"  [dim]{lead.website} - Score: {score:.1f}[/dim]")
@@ -1545,7 +1556,8 @@ def leads(
     """
     setup_logging()
 
-    from database.models.lead import Lead, LeadStatus
+    from database.models.lead import Lead
+    from discovery.models import LeadStatus
     from database.connection import get_db
 
     with next(get_db()) as db:
@@ -1664,7 +1676,6 @@ def leads(
 
         elif action == "export":
             import csv
-            import os
 
             query = db.query(Lead)
 
@@ -2157,7 +2168,7 @@ def _run_discovery(
     qualified = [r for r in results if r.priority_score and r.priority_score.score >= min_priority]
     rejected = [r for r in results if r.priority_score and r.priority_score.score < min_priority]
 
-    console.print(f"\n[bold green]Discovery Complete![/bold green]")
+    console.print("\n[bold green]Discovery Complete![/bold green]")
     console.print(f"  Total discovered: {len(results)}")
     console.print(f"  Qualified: {len(qualified)}")
     console.print(f"  Rejected: {len(rejected)}")
@@ -2219,7 +2230,7 @@ def _run_discovery(
                 console.print(f"\n[green]Saved {saved_count} leads to database[/green]")
 
     if rejected:
-        console.print(f"\n[dim]Rejected leads (below priority threshold):[/dim]")
+        console.print("\n[dim]Rejected leads (below priority threshold):[/dim]")
         for lead in rejected:
             score = lead.priority_score.score if lead.priority_score else 0
             console.print(f"  [dim]{lead.website} - Score: {score:.1f}[/dim]")
@@ -2280,7 +2291,7 @@ def _run_auto_discovery(
     console.print(f"[dim]Query: {query}[/dim]\n")
 
     # Configure filters
-    filter_config = FilterConfig(
+    _ = FilterConfig(
         country=country,
         language=language,
         niche=niche,
@@ -2309,7 +2320,7 @@ def _run_auto_discovery(
     qualified = [r for r in results if r.priority_score and r.priority_score.score >= min_priority]
     rejected = [r for r in results if r.priority_score and r.priority_score.score < min_priority]
 
-    console.print(f"\n[bold green]Auto Discovery Complete![/bold green]")
+    console.print("\n[bold green]Auto Discovery Complete![/bold green]")
     console.print(f"  Total discovered: {len(results)}")
     console.print(f"  Qualified: {len(qualified)}")
     console.print(f"  Rejected: {len(rejected)}")
@@ -2373,74 +2384,10 @@ def _run_auto_discovery(
                 console.print(f"\n[green]Saved {saved_count} leads to database[/green]")
 
     if rejected:
-        console.print(f"\n[dim]Rejected leads (below priority threshold):[/dim]")
+        console.print("\n[dim]Rejected leads (below priority threshold):[/dim]")
         for lead in rejected:
             score = lead.priority_score.score if lead.priority_score else 0
             console.print(f"  [dim]{lead.website} - Score: {score:.1f}[/dim]")
-
-
-def _create_provider(
-    provider: str,
-    input_file: Optional[str],
-    urls: Optional[str],
-    query: Optional[str],
-    country: Optional[str],
-    language: Optional[str],
-    niche: Optional[str],
-    keywords: Optional[str],
-    max_results: int,
-) -> Any:
-    """Create a provider instance based on provider name.
-
-    Args:
-        provider: Provider name.
-        input_file: Input file path (for CSV).
-        urls: Comma-separated URLs (for manual).
-        query: Search query.
-        country: Country code.
-        language: Language code.
-        niche: Niche keyword.
-        keywords: Additional keywords.
-        max_results: Maximum results.
-
-    Returns:
-        Provider instance or None if unknown.
-    """
-    if provider == "csv":
-        if not input_file:
-            return None
-        from discovery.providers import CSVProvider
-        return CSVProvider()
-    elif provider == "manual":
-        if not urls:
-            return None
-        from discovery.providers import ManualProvider
-        url_list = [u.strip() for u in urls.split(",") if u.strip()]
-        return ManualProvider(url_list)
-    elif provider == "search":
-        if not query:
-            return None
-        from discovery.providers import SearchProvider
-        return SearchProvider()
-    elif provider == "directory":
-        from discovery.providers import DirectoryProvider
-        return DirectoryProvider()
-    elif provider == "bing_search":
-        from discovery.providers import BingSearchProvider
-        return BingSearchProvider()
-    elif provider == "brave_search":
-        from discovery.providers import BraveSearchProvider
-        return BraveSearchProvider()
-    elif provider == "common_crawl":
-        from discovery.providers import CommonCrawlProvider
-        return CommonCrawlProvider()
-    elif provider == "business_directory":
-        from discovery.providers import BusinessDirectoryProvider
-        return BusinessDirectoryProvider()
-    elif provider == "shopify_directory":
-        from discovery.providers import ShopifyDirectoryProvider
-        return ShopifyDirectoryProvider()
-    return None
 
 
 @app.command()
@@ -2452,7 +2399,8 @@ def discovery_stats() -> None:
     """
     setup_logging()
 
-    from database.models.lead import Lead, LeadStatus
+    from database.models.lead import Lead
+    from discovery.models import LeadStatus
     from database.connection import get_db
 
     with next(get_db()) as db:
@@ -2582,7 +2530,7 @@ def pipeline_run(
     with console.status("[bold blue]Running pipeline...", spinner="dots"):
         runs = asyncio.run(pipeline.run(lead_ids, workflow, resume))
 
-    console.print(f"\n[bold green]Pipeline complete![/bold green]")
+    console.print("\n[bold green]Pipeline complete![/bold green]")
     console.print(f"  Processed: {len(runs)} leads")
 
     for run in runs:
@@ -2610,7 +2558,7 @@ def pipeline_resume(
 
     if run:
         status_color = "green" if run.status == TaskStatus.COMPLETED else "red"
-        console.print(f"\n[bold green]Pipeline resumed![/bold green]")
+        console.print("\n[bold green]Pipeline resumed![/bold green]")
         console.print(f"  Lead: {lead_id}")
         console.print(f"  Status: [{status_color}]{run.status.value}[/{status_color}]")
     else:

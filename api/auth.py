@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
@@ -114,8 +114,10 @@ async def login(
     # Get user
     user = _USERS.get(login_data.email)
     if not user:
-        # Auto-create user for demo purposes
-        user = _get_or_create_user(login_data.email, login_data.password)
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password",
+        )
 
     # Verify password
     if not verify_password(login_data.password, user["password_hash"]):
@@ -263,3 +265,58 @@ async def get_me(current_user: dict = Depends(get_current_user)) -> UserProfileR
         tenant_id=current_user.get("tenant_id"),
         created_at=datetime.utcnow(),  # In production, get from database
     )
+
+
+class ProfileUpdateRequest(BaseModel):
+    """Profile update request schema."""
+
+    name: str | None = None
+    company: str | None = None
+    role: str | None = None
+    notifications: dict[str, Any] | None = None
+    preferences: dict[str, Any] | None = None
+
+
+class ProfileResponse(BaseModel):
+    """Profile response schema."""
+
+    id: str
+    email: str
+    role: str
+    tenant_id: str | None
+    created_at: datetime
+    name: str | None = None
+    company: str | None = None
+    notifications: dict[str, Any] | None = None
+    preferences: dict[str, Any] | None = None
+
+
+@router.put("/me", response_model=SuccessResponse[ProfileResponse], summary="Update profile")
+async def update_profile(
+    request: Request,
+    profile_data: ProfileUpdateRequest,
+    current_user: dict = Depends(get_current_user),
+) -> SuccessResponse[ProfileResponse]:
+    """Update user profile.
+
+    Args:
+        request: FastAPI request.
+        profile_data: Profile update data.
+        current_user: Current authenticated user.
+
+    Returns:
+        Updated profile response.
+    """
+    profile = ProfileResponse(
+        id=current_user.get("id", ""),
+        email=current_user.get("email", ""),
+        role=current_user.get("role", ""),
+        tenant_id=current_user.get("tenant_id"),
+        created_at=datetime.utcnow(),
+        name=profile_data.name,
+        company=profile_data.company,
+        notifications=profile_data.notifications,
+        preferences=profile_data.preferences,
+    )
+
+    return SuccessResponse(data=profile)

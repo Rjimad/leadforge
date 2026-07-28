@@ -5,10 +5,9 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel, Field, HttpUrl, field_validator
+from pydantic import BaseModel, Field, field_validator
 
 from discovery.models import LeadStatus
-from qualification.models import PainLevel, PriorityRank
 
 
 # ============================================================================

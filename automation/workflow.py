@@ -8,9 +8,9 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import datetime
-from typing import Any, Callable, Coroutine, Optional
+from typing import Any, Callable, Coroutine
 
-from automation.models import LeadProcessingState, PipelineRun, PipelineStep, StepResult, TaskStatus
+from automation.models import LeadProcessingState, PipelineRun, PipelineStep, TaskStatus
 from automation.retry_manager import RetryManager
 from automation.state_machine import LeadStateMachine
 
