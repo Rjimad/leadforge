@@ -12,7 +12,7 @@ from uuid import UUID
 from sqlalchemy.orm import Session
 
 from config import settings
-from core.crawler import CrawlResult, CrawlerInterface, FirecrawlCrawler
+from core.crawler import CrawlResult, CrawlerInterface, CrawledPage, FirecrawlCrawler
 from core.classifier import PageClassifier
 from database.models.store import Store
 from database.models.page import Page

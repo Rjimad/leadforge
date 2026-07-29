@@ -10,7 +10,7 @@ import logging
 from datetime import datetime
 from typing import Any, Callable, Coroutine
 
-from automation.models import LeadProcessingState, PipelineRun, PipelineStep, TaskStatus
+from automation.models import LeadProcessingState, PipelineRun, PipelineStep, StepResult, TaskStatus
 from automation.retry_manager import RetryManager
 from automation.state_machine import LeadStateMachine
 

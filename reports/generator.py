@@ -21,6 +21,7 @@ from utils.logging_config import get_logger
 
 if TYPE_CHECKING:
     from ai.gemini_client import GeminiClient
+    from database.models.issue import Issue
 
 logger = get_logger(__name__)
 

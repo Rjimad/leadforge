@@ -9,7 +9,7 @@ from typing import Any
 
 from discovery.models import Lead
 from discovery.providers.base import BaseDiscoveryProvider
-from discovery.providers.rate_limiter import RateLimiter, RateLimitError, ProviderError, ProviderTimeoutError, retry_on_failure
+from discovery.providers.rate_limiter import RateLimiter, RateLimitError, ProviderError, ProviderTimeoutError, AuthenticationError, retry_on_failure
 
 logger = logging.getLogger(__name__)
 

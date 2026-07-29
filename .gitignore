@@ -53,3 +53,8 @@ frontend/.vite/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Security
+*.pem
+pyflakes_*.txt
+ruff_*.txt

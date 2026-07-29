@@ -5,6 +5,8 @@ Prompt templates for Gemini AI integration for Shopify-specific analysis.
 
 from __future__ import annotations
 
+from typing import Any
+
 
 def get_executive_summary_prompt(
     store_data: dict[str, Any],
