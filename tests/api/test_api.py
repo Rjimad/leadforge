@@ -15,14 +15,24 @@ def client():
     return TestClient(app)
 
 
+def register_user(client, email="test@example.com", password="testpassword123"):
+    """Register a test user."""
+    response = client.post(
+        "/api/v1/auth/register",
+        json={"email": email, "password": password},
+    )
+    return response
+
+
 @pytest.fixture
 def auth_headers():
     """Create authentication headers for testing."""
-    # Create a test user
     email = "test@example.com"
     password = "testpassword123"
 
-    # Login to get token
+    # Register first, then login to get token
+    register_user(TestClient(app), email, password)
+
     response = TestClient(app).post(
         "/api/v1/auth/login",
         json={"email": email, "password": password},
@@ -57,11 +67,45 @@ class TestHealthEndpoints:
 class TestAuthEndpoints:
     """Tests for authentication endpoints."""
 
+    def test_register_success(self, client):
+        """Test successful registration."""
+        response = client.post(
+            "/api/v1/auth/register",
+            json={"email": "newuser@example.com", "password": "newpassword123"},
+        )
+        assert response.status_code == 201
+        data = response.json()
+        assert "access_token" in data
+        assert "refresh_token" in data
+        assert data["token_type"] == "bearer"
+
+    def test_register_duplicate_email(self, client):
+        """Test registration with duplicate email."""
+        email = "duplicate@example.com"
+        password = "password123"
+
+        # Register first time
+        register_user(client, email, password)
+
+        # Register second time should fail
+        response = client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": password},
+        )
+        assert response.status_code == 409
+
     def test_login_success(self, client):
         """Test successful login."""
+        email = "logintest@example.com"
+        password = "loginpassword123"
+
+        # Register first
+        register_user(client, email, password)
+
+        # Then login
         response = client.post(
             "/api/v1/auth/login",
-            json={"email": "test@example.com", "password": "testpassword123"},
+            json={"email": email, "password": password},
         )
         assert response.status_code == 200
         data = response.json()
@@ -71,9 +115,16 @@ class TestAuthEndpoints:
 
     def test_login_invalid_password(self, client):
         """Test login with invalid password."""
+        email = "invalidpw@example.com"
+        password = "correctpassword123"
+
+        # Register the user
+        register_user(client, email, password)
+
+        # Attempt login with wrong password
         response = client.post(
             "/api/v1/auth/login",
-            json={"email": "test@example.com", "password": "wrongpassword"},
+            json={"email": email, "password": "wrongpassword"},
         )
         assert response.status_code == 401
 

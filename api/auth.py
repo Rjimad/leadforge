@@ -69,8 +69,8 @@ _USERS: dict[str, dict[str, Any]] = {}
 _REFRESH_TOKENS: dict[str, str] = {}  # token -> user_id
 
 
-def _get_or_create_user(email: str, password: str) -> dict[str, Any]:
-    """Get or create a user (demo only).
+def _create_user(email: str, password: str) -> dict[str, Any]:
+    """Create a new user (demo only).
 
     Args:
         email: User email.
@@ -78,18 +78,90 @@ def _get_or_create_user(email: str, password: str) -> dict[str, Any]:
 
     Returns:
         User dictionary.
+
+    Raises:
+        HTTPException: If email already registered.
     """
-    if email not in _USERS:
-        user_id = f"user-{len(_USERS) + 1}"
-        _USERS[email] = {
-            "id": user_id,
-            "email": email,
-            "role": "user",
-            "tenant_id": None,
-            "password_hash": hash_password(password),
-            "created_at": datetime.utcnow(),
-        }
-    return _USERS[email]
+    if email in _USERS:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email already registered",
+        )
+    user_id = f"user-{len(_USERS) + 1}"
+    user = {
+        "id": user_id,
+        "email": email,
+        "role": "user",
+        "tenant_id": None,
+        "password_hash": hash_password(password),
+        "created_at": datetime.utcnow(),
+    }
+    _USERS[email] = user
+    return user
+
+
+def _create_tokens(user: dict[str, Any], response: Response) -> tuple[str, str]:
+    """Create and store JWT tokens for a user.
+
+    Args:
+        user: User dictionary.
+        response: FastAPI response for setting cookies.
+
+    Returns:
+        Tuple of (access_token, refresh_token).
+    """
+    access_token = create_access_token(
+        user_id=user["id"],
+        email=user["email"],
+        role=user["role"],
+        tenant_id=user.get("tenant_id"),
+    )
+    refresh_token = create_refresh_token(user_id=user["id"])
+    _REFRESH_TOKENS[refresh_token] = user["id"]
+    response.set_cookie(
+        key="refresh_token",
+        value=refresh_token,
+        httponly=True,
+        secure=settings.debug is False,
+        samesite="lax",
+        max_age=7 * 24 * 60 * 60,
+    )
+    return access_token, refresh_token
+
+
+@router.post("/register", response_model=LoginResponse, status_code=201, summary="Register user")
+async def register(
+    request: Request,
+    response: Response,
+    login_data: LoginRequest,
+) -> LoginResponse:
+    """Register a new user and return JWT tokens.
+
+    Args:
+        request: FastAPI request.
+        response: FastAPI response.
+        login_data: Registration credentials.
+
+    Returns:
+        Login response with tokens.
+
+    Raises:
+        HTTPException: If email already registered.
+    """
+    user = _create_user(login_data.email, login_data.password)
+    access_token, refresh_token = _create_tokens(user, response)
+    return LoginResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        token_type="bearer",
+        expires_in=15 * 60,
+        user={
+            "id": user["id"],
+            "email": user["email"],
+            "role": user["role"],
+            "tenant_id": user.get("tenant_id"),
+        },
+    )
 
 
 @router.post("/login", response_model=LoginResponse, summary="Login user")
@@ -127,27 +199,7 @@ async def login(
         )
 
     # Create tokens
-    access_token = create_access_token(
-        user_id=user["id"],
-        email=user["email"],
-        role=user["role"],
-        tenant_id=user.get("tenant_id"),
-    )
-
-    refresh_token = create_refresh_token(user_id=user["id"])
-
-    # Store refresh token
-    _REFRESH_TOKENS[refresh_token] = user["id"]
-
-    # Set refresh token as httpOnly cookie
-    response.set_cookie(
-        key="refresh_token",
-        value=refresh_token,
-        httponly=True,
-        secure=settings.debug is False,
-        samesite="lax",
-        max_age=7 * 24 * 60 * 60,  # 7 days
-    )
+    access_token, refresh_token = _create_tokens(user, response)
 
     return LoginResponse(
         access_token=access_token,
