@@ -7,7 +7,7 @@ import os
 
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 
 # Password hashing
@@ -122,7 +122,7 @@ def decode_token(token: str) -> TokenData | None:
     try:
         payload = jwt.decode(token, get_public_key(), algorithms=[ALGORITHM])
         return TokenData(**payload)
-    except (JWTError, Exception):
+    except (JWTError, ValidationError):
         return None
 
 
