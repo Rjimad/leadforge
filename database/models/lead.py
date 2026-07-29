@@ -26,6 +26,7 @@ class Lead(Base):
     __tablename__ = "leads"
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    tenant_id: Mapped[str] = mapped_column(String(100), index=True, nullable=False, default="default")
 
     # Basic info
     store_name: Mapped[str] = mapped_column(String(255), nullable=False)

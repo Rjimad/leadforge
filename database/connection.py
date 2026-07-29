@@ -54,3 +54,17 @@ def init_db() -> None:
 def drop_all_tables() -> None:
     """Drop all database tables. Use with caution."""
     Base.metadata.drop_all(bind=engine)
+
+
+def get_tenant_query(db: Session, model: type, tenant_id: str) -> Session:
+    """Get a tenant-scoped query.
+
+    Args:
+        db: Database session.
+        model: SQLAlchemy model class.
+        tenant_id: Tenant identifier.
+
+    Returns:
+        Query filtered by tenant_id.
+    """
+    return db.query(model).filter(model.tenant_id == tenant_id)

@@ -15,6 +15,7 @@ from api.pagination import PaginationParams, paginate
 from api.responses import JobResponse, PaginatedResponse, SuccessResponse
 from api.schemas import AuditRequest, AuditResponse, AuditSummary, IssueSummary
 from api.versioning import VersionedAPIRoute
+from shopify.validation import is_safe_public_url
 from database.models.issue import Issue
 from database.models.store import Store
 
@@ -118,6 +119,13 @@ async def audit(
     Returns:
         Job response with job ID.
     """
+    # SSRF guard: reject non-public URLs
+    if not is_safe_public_url(audit_request.store_url):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid store URL: only public HTTPS URLs are allowed",
+        )
+
     # Create job
     job = _create_job("audit", audit_request.model_dump())
 

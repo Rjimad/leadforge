@@ -26,6 +26,7 @@ class Store(Base):
     __tablename__ = "stores"
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    tenant_id: Mapped[str] = mapped_column(String(100), index=True, nullable=False, default="default")
     url: Mapped[str] = mapped_column(String(500), unique=True, index=True, nullable=False)
     domain: Mapped[str] = mapped_column(String(255), index=True, nullable=False)
     platform: Mapped[str] = mapped_column(String(50), default="shopify", nullable=False)

@@ -26,6 +26,7 @@ class Report(Base):
     __tablename__ = "reports"
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    tenant_id: Mapped[str] = mapped_column(String(100), index=True, nullable=False, default="default")
     store_id: Mapped[UUID] = mapped_column(index=True, nullable=False)
 
     # Report metadata

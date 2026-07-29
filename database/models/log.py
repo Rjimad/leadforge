@@ -26,6 +26,7 @@ class Log(Base):
     __tablename__ = "logs"
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    tenant_id: Mapped[str] = mapped_column(String(100), index=True, nullable=False, default="default")
     store_id: Mapped[Optional[UUID]] = mapped_column(index=True, nullable=True)
 
     # Log classification
